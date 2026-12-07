@@ -55,18 +55,6 @@ if mods["Krastorio2"] then
 end
 
 if data.raw.recipe.salt then
-  for k, v in pairs(data.raw["assembling-machine"]["assembling-machine-1"]["crafting_categories"]) do
-    if v == "crafting-with-fluid" then
-      data.raw["assembling-machine"]["assembling-machine-1"]["crafting_categories"][k] = nil
-    end
-  end
-  if data.raw["assembling-machine"]["burner-assembling-machine"] then
-    for k, v in pairs(data.raw["assembling-machine"]["burner-assembling-machine"]["crafting_categories"]) do
-      if v == "crafting-with-fluid" then
-        data.raw["assembling-machine"]["burner-assembling-machine"]["crafting_categories"][k] = nil
-      end
-    end
-  end
   rm.SetCategory("salt", "basic-chemistry")
   tf.removeRecipeUnlock("automation", "salt")
   tf.addRecipeUnlock("basic-chemistry", "salt")
